@@ -7,38 +7,18 @@ This repository contains the implementation and SHA-256 hash-verified reproducib
 ## System Architecture
 
 ```mermaid
-flowchart TD
-    A["AWID3 Raw Captures<br/>Deauth · Evil_Twin · Website_spoofing<br/>8,073,742 frames | 254 columns"]
-    B["Leakage Filtering (NB01)<br/>Strip 18 ID/MAC cols · Drop 176 >90% missing<br/>→ 58 Passive Features (2 Deauth, 13 Radiotap/RF)"]
-    C["Chronological 20-Block Split & Windowing (NB01)<br/>2.0s symmetric guard gaps · 60/20/20 Train/Val/Test<br/>→ 5,219 non-overlapping 0.1s windows (93 features)"]
+flowchart LR
+    A[AWID3 Dataset<br/>8M frames] --> B[Leakage Filtering<br/>58 features]
+    B --> C[Chronological Split<br/>Train/Val/Test<br/>5,219 windows]
     
-    A --> B --> C
+    C --> D[Model A+<br/>LightGBM]
+    C --> E[Model B<br/>Isolation Forest]
     
-    subgraph TRAIN["Training & Chronological 5-Block OOF Fusion (NB03)"]
-        direction TB
-        P["Train-Only Preprocessing<br/>Median Imputation + Z-Score Scaling"]
-        MA["Model A+ (Supervised)<br/>4-Class Windowed LightGBM<br/>+ 5-Block OOF Platt Calibration"]
-        MB["Model B (Unsupervised)<br/>Isolation Forest (2,860 Normal windows only)<br/>+ Median / Q95 Normalization"]
-        FUS["OOF Score Fusion Meta-Learner<br/>L2 Logistic Regression (C=1.0, balanced)<br/>Inputs: 4 OOF Class Probs + OOF IsoScore"]
-        P --> MA --> FUS
-        P --> MB --> FUS
-    end
+    D --> F[OOF Fusion<br/>Meta-Learner]
+    E --> F
     
-    C -->|"Train (3,296 windows)"| P
-    
-    VAL["Validation Threshold Locking (NB03)<br/>Lock τ_b on 614 pooled Val Normal windows<br/>(0.1%, 0.5%, 1.0% FPR) → Freeze Bundle"]
-    C -->|"Val (812 windows)"| VAL
-    FUS --> VAL
-    
-    subgraph EVAL["Single-Shot Locked Test & Audits (NB04 / NB05)"]
-        direction LR
-        RQ2["RQ2: Locked Test (N=1,111)<br/>0.9920 PR-AUC · 83.57% Recall @ 0.55% FPR<br/>(+29.47 pp vs. LGBM, p = 3.95e-14)"]
-        RQ3["RQ3: Stealth Ablations<br/>No-Deauth 'Flash': +1.93 pp<br/>No-Radiotap / RF: −36.23 pp"]
-        LAT["Edge Latency & Reproducibility<br/>22.55 ms P95 (1-core CPU)<br/>SHA-256 Verified Bundle (31 files)"]
-    end
-    
-    C -->|"Untouched Test (1,111 windows)"| EVAL
-    VAL -->|"frozen_models_v1.pkl<br/>locked_thresholds_v1.json"| EVAL
+    F --> G[Validation<br/>Lock Thresholds]
+    G --> H[Test Evaluation<br/>83.57% Recall<br/>0.55% FPR]
 ```
 
 ## Key Contributions
