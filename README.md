@@ -155,18 +155,6 @@ Run the five self-auditing notebooks sequentially (each verifies upstream SHA-25
 4. `NB04_locked_test_and_stealth_ablations.ipynb` — Single-shot locked test (RQ2), stealth ablations (RQ3), latency, and seed stability
 5. `NB05_evidence_figures_and_tables.ipynb` — Publication figures, CSV tables, and evidence bundle export
 
-## Citation
-
-If you use this code or experimental protocol, please cite:
-
-```bibtex
-@article{bulti2026passivewids,
-  title   = {Leakage-Free Passive Wireless Intrusion Detection for Evil Twin and Captive Portal Attacks: Out-of-Fold Score Fusion, Operational False-Alarm Budgets, and Stealth Stress Testing on AWID3},
-  author  = {Bulti, Dule Abera},
-  year    = {2026},
-  note    = {Manuscript under review}
-}
-```
 
 ## License
 
