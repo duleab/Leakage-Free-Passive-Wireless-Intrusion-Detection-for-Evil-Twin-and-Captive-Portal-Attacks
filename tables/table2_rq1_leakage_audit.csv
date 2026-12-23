@@ -1,0 +1,4 @@
+Protocol,PR_AUC,Recall_at_0.5pct_FPR,Realized_FPR,Macro_F1
+Random 5-Fold CV (Leaky),0.9999,0.9998,0.005,0.9775
+Chronological 20-Block Split (Leakage-Free),0.8996,0.7822,0.005,0.9203
+Measured Inflation (Random - Chronological),0.1003,0.2176,0.0,0.0573

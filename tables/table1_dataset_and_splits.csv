@@ -1,0 +1,10 @@
+Capture,Raw_Frames_Total,Split,Normal_Windows,Attack_Windows,Total_Windows
+Deauth,1626469,train,2152,112,2264
+Deauth,1626469,val,495,28,523
+Deauth,1626469,test,487,30,517
+Evil_Twin,3778706,train,426,255,681
+Evil_Twin,3778706,val,90,83,173
+Evil_Twin,3778706,test,388,88,476
+Website_spoofing,2668567,train,282,69,351
+Website_spoofing,2668567,val,29,87,116
+Website_spoofing,2668567,test,29,89,118

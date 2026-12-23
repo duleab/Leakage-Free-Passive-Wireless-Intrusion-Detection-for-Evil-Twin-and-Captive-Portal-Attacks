@@ -1,0 +1,4 @@
+Model,Full_PR_AUC,Full_Rec_0.5pct,NoDeauth_PR_AUC,NoDeauth_Rec_0.5pct,Delta_Rec_NoDeauth,NoRF_PR_AUC,NoRF_Rec_0.5pct,Delta_Rec_NoRF
+Model A+ (Windowed LightGBM),0.9872,0.5411,0.9878,0.5556,0.0145,0.8925,0.1449,-0.3961
+Model B (Isolation Forest),0.7578,0.0145,0.7803,0.029,0.0145,0.6485,0.0145,0.0
+OOF Score Fusion (A+ and B),0.992,0.8357,0.9928,0.8551,0.0193,0.9219,0.4734,-0.3623

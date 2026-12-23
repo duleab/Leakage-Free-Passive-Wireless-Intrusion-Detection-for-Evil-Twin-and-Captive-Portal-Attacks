@@ -1,0 +1,4 @@
+Metric_Group,Target,Estimate
+"Latency (1-core CPU, ms/0.1s window)",Model A+ (Windowed LightGBM),Median 2.364 ms | P95 3.512 ms
+"Latency (1-core CPU, ms/0.1s window)",OOF Score Fusion (A+ and B),Median 16.548 ms | P95 22.547 ms
+"3-Seed Stability (Seeds 42, 100, 2026)",Model A+ Locked Test PR-AUC,0.9872 +/- 0.0000

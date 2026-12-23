@@ -1,0 +1,4 @@
+Model,PR_AUC,PR_AUC_CI95,Rec_at_0.1pct_FPR,Realized_FPR_0.1pct,Rec_at_0.5pct_FPR,Rec_0.5pct_CI95,Realized_FPR_0.5pct,Rec_at_1.0pct_FPR,Realized_FPR_1.0pct,Macro_F1_at_0.5pct
+Model A+ (Windowed LightGBM),0.9872,"[0.9715, 1.0000]",0.2899,0.0,0.5411,"[0.4737, 0.6070]",0.0033,0.9952,0.0044,0.822
+Model B (Isolation Forest),0.7578,"[0.6944, 0.8294]",0.0048,0.0033,0.0145,"[0.0000, 0.0316]",0.0044,0.0725,0.0066,0.4622
+OOF Score Fusion (A+ and B),0.992,"[0.9844, 0.9979]",0.2319,0.0,0.8357,"[0.7815, 0.8843]",0.0055,0.9275,0.0066,0.9387
