@@ -162,7 +162,7 @@ MIT License (code and reproducibility scripts). Raw AWID3 captures remain subjec
 
 ## Contact
 
-**Dule Abera Bulti** — Master of Informatics (Data Science), Universitas Nusa Putra
+**Dule Abera Bulti**
 
 ORCID: [0009-0000-8303-051X](https://orcid.org/0009-0000-8303-051X) | GitHub: [@duleab](https://github.com/duleab)
 
