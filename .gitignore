@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Data files (if large)
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Google Drive sync files
+~$*
+
+# Kiro workspace
+.kiro/
+
+# Process documentation (not for GitHub)
+GIT_COMMIT_PLAN.md
+QUICK_START_GITHUB.md
+WORKSPACE_ANALYSIS.md
+PREPARATION_SUMMARY.md
+EXECUTE_NOW.ps1
+PUSH_TO_GITHUB.ps1
