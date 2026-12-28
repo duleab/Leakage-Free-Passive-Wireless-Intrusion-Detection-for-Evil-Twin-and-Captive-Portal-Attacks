@@ -1,5 +1,94 @@
 # Leakage-Free Passive Wireless Intrusion Detection for Evil Twin and Captive Portal Attacks
 
+## Research Purpose
+
+1. **Proposed research title**  
+   *How Reliably Can Wi-Fi Detectors Spot Attacks at Low False-Alarm Rates? A Study Using AWID3*
+
+2. **Research background**  
+   A fake Wi-Fi access point, often called an *Evil Twin*, can imitate a trusted network. A fake login page can also trick users into sharing credentials. A passive Wi-Fi detector watches patterns in wireless traffic and raises an alert when activity looks suspicious.
+
+3. **Core problem**  
+   A detector can score highly in a research study and still miss attacks at the alert setting an operator actually uses. Lowering the alert threshold can catch more attacks, but it can also flag ordinary traffic.
+
+4. **Problem statement**  
+   If an operator chooses a threshold intended to flag only 5 out of every 1,000 normal traffic periods, how many attack periods will it catch on a separate test sample? Will the observed false-alarm rate stay near that target?
+
+5. **Research gap**  
+   Many studies report overall accuracy. That leaves two practical questions open: how results change when nearby observations from the same wireless burst are kept together, and whether combining detectors helps at the low false-alarm rates an operator might choose.
+
+6. **Why it matters**  
+   Security teams have to investigate alerts. Too many false alarms consume time, while missed attacks leave suspicious activity unnoticed. Reporting both counts helps a team judge whether the extra detections justify the extra alerts.
+
+7. **Objective**  
+   This research measures how reliably two detection approaches identify attack traffic at three preset false-alarm targets. It also tests how much their decisions depend on radio measurements and how quickly they can score a short period of traffic.
+
+8. **Research questions**
+   - **RQ1.** How do performance estimates change when individual wireless frames are split randomly versus evaluated in time blocks?
+   - **RQ2.** Which detector catches more attack periods at false-alarm targets of 0.1%, 0.5% and 1.0%, and what false-alarm rates does it actually achieve?
+   - **RQ3.** How much does detection change when selected information about frame types or radio conditions is replaced with typical training values?
+
+---
+
+## Research Approach
+
+9. **Proposed solution**  
+   This study combined two kinds of evidence. One model learned patterns associated with known attacks. Another learned what normal traffic looks like and scored how unusual each observation was. A third, simple model combined their scores into one alert decision.
+
+10. **Key contributions**  
+    This work compared random and time-block evaluation, reported actual detections and false alarms at three thresholds, and measured the effect of removing selected information from the detector's inputs. It also measured the time needed to score one traffic window.
+
+11. **Novelty**  
+    The study's distinctive contribution is showing how the **choice of alert threshold changes which detector performs better** on the same recordings. Comparing decisions window by window also showed where the models complemented each other: at the middle target, fusion caught 67 attack windows that standalone LightGBM missed, while LightGBM caught six that fusion missed.
+
+12. **Selected dataset**  
+    This research used three recordings from the **AWID3** enterprise Wi-Fi dataset. They covered forced disconnections (*deauthentication*), an imitated access point (*Evil Twin*) and website spoofing. Together they contained **8,073,742 wireless frames**. The window-level analysis used **5,219 observations**, each covering one-tenth of a second.
+
+13. **Preprocessing strategy**  
+    The label and raw time field were set aside, 18 identifier fields removed, and 176 fields with too much missing information excluded. That left **58 frame-level inputs**. These were summarized into **93 measurements per window** with gaps around time-block boundaries to reduce overlap between neighboring wireless bursts.
+
+14. **Models used**  
+    **LightGBM** used decision trees to recognize normal traffic and three attack categories. **Isolation Forest** learned from normal traffic and scored unusual behavior. **Logistic regression** combined their outputs in the fusion detector. A simple frame-subtype rule and standalone logistic regression also served as baselines.
+
+15. **Model modifications**  
+    LightGBM's attack score was adjusted through a calibration step and the Isolation Forest score was scaled relative to normal training traffic. The fusion model used those signals to decide whether to raise an alert. For an alerted window, LightGBM supplied the most likely attack category.
+
+16. **Training methodology**  
+    Each recording was divided into 20 time blocks and blocks assigned to training, validation and testing, preserving time order within groups with similar attack presence. The fusion model learned from predictions made on training windows held out from each fitting round. Thresholds were chosen using **614 normal validation windows** and applied to **904 normal and 207 attack test windows**.
+
+17. **Hyperparameter optimization**  
+    Several settings controlling how LightGBM's trees learn and when training should stop were tested. For Isolation Forest, two forest sizes and three sampling settings were compared. Validation results guided those choices before the final test.
+
+---
+
+## Results and Interpretation
+
+18. **Research limitations**  
+    All three recordings came from one testbed, and each attack category corresponded to a particular recording. A detector could therefore learn characteristics of the recording environment as well as attack behavior. The initial missing-data check could overlap later evaluation blocks. Also, neighboring windows may belong to the same event, so **173 detected attack windows do not mean 173 separate attacks were stopped**. Independent recordings would be needed to assess performance on other networks.
+
+19. **Results obtained**
+    - **At the 0.5% target**, fusion detected **173 of 207 attack windows**, compared with **112** for standalone LightGBM. Fusion flagged **5 of 904 normal windows**, compared with **3** for LightGBM. That was **61 more detections and two more false alarms**. Fusion's observed false-alarm rate was **0.55%**, slightly above target.
+    - **At the other two targets**, standalone LightGBM caught more attack windows. At the **1.0% target**, it detected **206 of 207** and flagged **4 of 904** normal windows. The best choice therefore depended on the operating threshold.
+    - **Evaluation method mattered.** The frame-level precision–recall score fell from **0.9999** under random splitting to **0.8996** under blocked evaluation. The protocols also evaluated different samples, so the full difference cannot be attributed to timing alone.
+    - **Radio measurements mattered.** At the middle threshold, replacing radio inputs with typical values reduced fusion detections from **173 to 98**. Replacing selected frame-type inputs resulted in **177 detections**. Standalone LightGBM was also faster: 95% of its scoring calls finished within **3.51 milliseconds**, compared with **22.55 milliseconds** for fusion.
+
+### Performance Summary
+
+The combined detector achieved **96.49% accuracy** at the 0.5% false-alarm target:
+
+| Metric | Value | Interpretation |
+|--------|------:|----------------|
+| **Accuracy** | **96.49%** | 1,072 of 1,111 windows correctly identified |
+| **Recall** | **83.57%** | 173 of 207 attack windows detected, 34 missed |
+| **Precision** | **97.19%** | 173 of 178 alerts corresponded to attack windows |
+| **False-alarm rate** | **0.55%** | 5 of 904 normal windows triggered an alert |
+| **F1 score** | **89.87%** | Harmonic mean of precision and recall |
+| **PR-AUC** | **0.9920** | Ranking quality across all thresholds |
+
+**Key Finding:** The choice of threshold changed the result. At the **0.5% target**, fusion caught **61 more attack windows** than standalone LightGBM, at the cost of **2 more false alarms**. At the **1.0% target**, standalone LightGBM caught **206 of 207 attacks** with only **4 false alarms**. This comparison demonstrates that threshold selection fundamentally affects detector comparison on the three AWID3 recordings.
+
+---
+
 ## Overview
 
 This repository contains the implementation and SHA-256 hash-verified reproducibility artifacts for a passive IEEE 802.11 Wireless Intrusion Detection System (WIDS) targeting Deauthentication, Evil Twin, and Captive Portal (`Website_spoofing`) attacks on the AWID3 benchmark. The pipeline eliminates temporal burst leakage via chronological 20-block splitting with 2.0-second guard gaps, locks operational False Positive Rate (FPR) thresholds strictly on validation data, and stress-tests passive detection under stealth feature-masking ablations.
